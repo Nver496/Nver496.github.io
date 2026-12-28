@@ -1,41 +1,71 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Website pribadi Nver496.">
-  <title>Nver496 — Personal Website</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a2e; --text:#eef2ff; --muted:#a6b0c8; --accent:#7c9cff; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); background:radial-gradient(ellipse at 15% 10%,#1d2b52 0,transparent 42%),var(--bg); display:grid; place-items:center; padding:24px; }
-    main { width:min(760px,100%); }
-    .card { padding:clamp(28px,7vw,56px); border:1px solid #293653; border-radius:24px; background:linear-gradient(145deg,rgba(23,34,59,.94),rgba(15,22,39,.96)); box-shadow:0 24px 80px #0006; }
-    .tag { display:inline-block; padding:7px 12px; border:1px solid #40527a; border-radius:999px; color:#c8d5ff; font-size:.85rem; letter-spacing:.04em; }
-    h1 { margin:22px 0 12px; font-size:clamp(2.5rem,9vw,4.5rem); line-height:1.05; letter-spacing:-.06em; }
-    h1 span { color:var(--accent); }
-    p { max-width:56ch; color:var(--muted); line-height:1.8; font-size:1.05rem; }
-    nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    a { color:#0b1020; background:var(--accent); text-decoration:none; font-weight:700; padding:12px 18px; border-radius:12px; transition:transform .2s,background .2s; }
-    a:hover { transform:translateY(-2px); background:#a9bcff; }
-    a.secondary { color:var(--text); background:#202d49; border:1px solid #3a4b70; }
-    footer { margin-top:22px; color:#77839e; font-size:.85rem; text-align:center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="Dashboard telemetri ESP32 dengan data simulasi real-time.">
+<title>ESP32 // NEXUS MONITOR</title>
+<style>
+:root{color-scheme:dark;--bg:#070b18;--panel:rgba(15,24,45,.82);--line:rgba(95,145,190,.2);--cyan:#51e5ff;--blue:#6b8cff;--green:#63f5bd;--muted:#8495b5;--text:#eaf4ff;--pink:#ff70c8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#10284a 0,transparent 38%),radial-gradient(ellipse at 95% 25%,#25133d 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(112,180,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(112,180,255,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(1180px,calc(100% - 34px));margin:auto;padding:30px 0 42px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border:1px solid #3e9dbb;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 24px #51e5ff22;font-size:19px}.eyebrow{font-size:10px;letter-spacing:.23em;color:var(--cyan);font-weight:800}.brand h1{font-size:19px;letter-spacing:.08em;margin:3px 0 0}.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.pill{font-size:11px;letter-spacing:.08em;padding:8px 11px;border-radius:999px;border:1px solid var(--line);color:#b9c9e4;background:#0c1426}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green)}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 19px}.hero h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:0}.hero p{color:var(--muted);font-size:13px;margin:8px 0 0}.actions{display:flex;gap:9px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:750;color:var(--text);background:#152542;border:1px solid #345071}button.primary{background:linear-gradient(120deg,#43cce9,#6c8cff);color:#07101e;border:0}button:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.panel{background:linear-gradient(145deg,rgba(19,31,56,.9),rgba(10,17,33,.88));border:1px solid var(--line);border-radius:17px;box-shadow:0 14px 45px #0002;backdrop-filter:blur(12px)}.metric{padding:18px;min-height:145px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-45px;top:-48px;background:var(--glow);filter:blur(35px);opacity:.22}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.ico{color:var(--glow);font-size:18px}.value{font-size:clamp(27px,3vw,35px);font-weight:750;letter-spacing:-.05em;margin:18px 0 5px}.unit{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}.sub{font-size:11px;color:#8da2c2}.wide{grid-column:span 3;padding:19px}.side{grid-column:span 1;padding:19px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.section-head h3{font-size:13px;letter-spacing:.1em;margin:0}.section-head span{font-size:10px;color:var(--muted)}canvas{width:100%;height:220px;display:block}.status-list{display:grid;gap:15px;margin-top:18px}.status-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}.status-row span:first-child{color:var(--muted)}.ok{color:var(--green)}.bar{height:5px;background:#1c2a44;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:9px}.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:13px;margin-top:13px}.info{padding:18px}.info h3{font-size:12px;letter-spacing:.1em;margin:0 0 13px}.log{display:grid;gap:9px;font-size:11px;color:#9eb0ce}.log div{display:flex;gap:10px}.log time{color:#617a9d;min-width:65px}.log b{color:var(--green);font-weight:600}.device{display:flex;justify-content:space-between;align-items:center;gap:12px}.chip{border:1px solid #345071;border-radius:12px;padding:12px 15px;color:var(--cyan);font-size:12px;letter-spacing:.12em}.device p{color:var(--muted);font-size:11px;line-height:1.6;margin:6px 0 0}footer{text-align:center;color:#526783;font-size:10px;letter-spacing:.12em;margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.side{grid-column:span 2}.bottom{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:min(100% - 22px,1180px);padding-top:19px}header,.hero{align-items:flex-start;flex-direction:column}.top-right{justify-content:flex-start}.hero{gap:14px}.grid{gap:9px}.metric{padding:14px;min-height:132px}.metric-head{font-size:9px}.value{font-size:26px}.wide,.side,.info{padding:15px}canvas{height:190px}}
+</style>
 </head>
 <body>
-  <main>
-    <section class="card">
-      <span class="tag">PERSONAL WEBSITE</span>
-      <h1>Hi, I'm <span>Nver496.</span></h1>
-      <p>Selamat datang di website saya. Ini adalah tempat untuk menampilkan proyek, eksperimen, dan hal-hal yang sedang saya pelajari.</p>
-      <nav aria-label="Tautan utama">
-        <a href="https://github.com/Nver496">GitHub Profile</a>
-        <a class="secondary" href="https://github.com/Nver496/Nver496.github.io">Repository</a>
-      </nav>
-    </section>
-    <footer>© <span id="year"></span> Nver496. Dibuat dengan HTML &amp; CSS.</footer>
-  </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">N</div><div><div class="eyebrow">NVER496 / IOT SYSTEMS</div><h1>NEXUS MONITOR</h1></div></div>
+ <div class="top-right"><span class="pill"><i class="dot"></i>SYSTEM ONLINE</span><span class="pill">SIMULATION MODE</span></div>
+</header>
+<section class="hero">
+ <div><h2>ESP32 Telemetry</h2><p>Live sensor overview · Browser-generated sample data · Update interval 2 seconds</p></div>
+ <div class="actions"><button id="pauseBtn">Ⅱ&nbsp; Pause stream</button><button class="primary" id="refreshBtn">↻&nbsp; Generate data</button></div>
+</section>
+<section class="grid">
+ <article class="panel metric" style="--glow:#ffb45e"><div class="metric-head">Temperature <span class="ico">◉</span></div><div class="value" id="temp">28.4<span class="unit"> °C</span></div><div class="sub">DHT22 / ambient sensor</div></article>
+ <article class="panel metric" style="--glow:#51e5ff"><div class="metric-head">Humidity <span class="ico">◌</span></div><div class="value" id="hum">64<span class="unit"> %</span></div><div class="sub">Relative air humidity</div></article>
+ <article class="panel metric" style="--glow:#9d8cff"><div class="metric-head">Distance <span class="ico">⌁</span></div><div class="value" id="dist">124.6<span class="unit"> cm</span></div><div class="sub">Ultrasonic sensor / HC-SR04</div></article>
+ <article class="panel metric" style="--glow:#63f5bd"><div class="metric-head">Light level <span class="ico">✧</span></div><div class="value" id="light">782<span class="unit"> lx</span></div><div class="sub">Ambient light estimate</div></article>
+ <article class="panel wide">
+  <div class="section-head"><h3>TELEMETRY HISTORY</h3><span id="chartState">● STREAMING / LAST 30 SAMPLES</span></div>
+  <canvas id="chart" aria-label="Grafik simulasi suhu dan kelembapan"></canvas>
+ </article>
+ <article class="panel side">
+  <div class="section-head"><h3>DEVICE STATUS</h3><span>ESP32-WROOM</span></div>
+  <div class="status-list">
+   <div><div class="status-row"><span>Wi-Fi signal</span><strong id="rssi">-52 dBm</strong></div><div class="bar"><i id="wifiBar" style="width:82%"></i></div></div>
+   <div><div class="status-row"><span>CPU temperature</span><strong id="cpu">43.2 °C</strong></div><div class="bar"><i id="cpuBar" style="width:43%"></i></div></div>
+   <div class="status-row"><span>Uptime</span><strong id="uptime">00:00:00</strong></div>
+   <div class="status-row"><span>Connection</span><strong class="ok">● Stable</strong></div>
+   <div class="status-row"><span>Last packet</span><strong id="packet">just now</strong></div>
+  </div>
+ </article>
+</section>
+<section class="bottom">
+ <article class="panel info"><h3>EVENT LOG</h3><div class="log" id="logs"><div><time>BOOT</time><span><b>OK</b> · Dashboard initialized</span></div><div><time>DEVICE</time><span><b>OK</b> · ESP32 simulator connected</span></div><div><time>STREAM</time><span><b>OK</b> · Telemetry stream started</span></div></div></article>
+ <article class="panel info"><div class="device"><div><h3>HARDWARE PROFILE</h3><p>Virtual ESP32 node<br>Sensor set: DHT22 · HC-SR04 · LDR<br>Transport: simulated local stream</p></div><div class="chip">ESP<br>32</div></div></article>
+</section>
+<footer>NEXUS MONITOR // SIMULATED TELEMETRY // NOT CONNECTED TO PHYSICAL HARDWARE</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const state={temp:28.4,hum:64,dist:124.6,light:782,rssi:-52,cpu:43.2,history:[],paused:false,start:Date.now(),ticks:0};
+for(let i=0;i<30;i++){state.history.push({t:28+Math.sin(i*.38)*1.8,h:62+Math.cos(i*.31)*7})}
+function fluctuate(v,amount,min,max){return Math.max(min,Math.min(max,v+(Math.random()-.5)*amount))}
+function fmt(n,d=1){return Number(n).toFixed(d)}
+function addLog(message){const row=document.createElement('div');const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString('id-ID');const span=document.createElement('span');const b=document.createElement('b');b.textContent='INFO';span.append(b,document.createTextNode(' · '+message));row.append(time,span);$('logs').prepend(row);while($('logs').children.length>5)$('logs').lastElementChild.remove()}
+function render(){ $('temp').innerHTML=fmt(state.temp)+'<span class="unit"> °C</span>';$('hum').innerHTML=Math.round(state.hum)+'<span class="unit"> %</span>';$('dist').innerHTML=fmt(state.dist)+'<span class="unit"> cm</span>';$('light').innerHTML=Math.round(state.light)+'<span class="unit"> lx</span>';$('rssi').textContent=Math.round(state.rssi)+' dBm';$('wifiBar').style.width=Math.max(5,Math.min(100,(state.rssi+100)*2))+'%';$('cpu').textContent=fmt(state.cpu)+' °C';$('cpuBar').style.width=state.cpu+'%';$('packet').textContent='just now';const sec=Math.floor((Date.now()-state.start)/1000);$('uptime').textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');draw()}
+function tick(){if(state.paused)return;state.temp=fluctuate(state.temp,.7,24,34);state.hum=fluctuate(state.hum,2,40,85);state.dist=fluctuate(state.dist,12,8,350);state.light=fluctuate(state.light,90,80,1200);state.rssi=fluctuate(state.rssi,3,-85,-35);state.cpu=fluctuate(state.cpu,1.8,35,68);state.history.push({t:state.temp,h:state.hum});if(state.history.length>30)state.history.shift();state.ticks++;render();if(state.ticks%5===0)addLog('New telemetry packet received')}
+function draw(){const c=$('chart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=rect.height,pad={l:34,r:12,t:12,b:25};const cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.font='10px system-ui';ctx.strokeStyle='rgba(130,165,210,.13)';ctx.fillStyle='#7185a7';ctx.lineWidth=1;for(let i=0;i<5;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(36-i*3),3,y+3)}for(let i=0;i<6;i++){let x=pad.l+cw*i/5;ctx.fillText('-'+(30-i*6)+'s',x-10,h-5)}function line(key,color,min,max){ctx.beginPath();state.history.forEach((v,i)=>{let x=pad.l+cw*i/(state.history.length-1),y=pad.t+ch-(v[key]-min)/(max-min)*ch;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.shadowColor=color;ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0}line('t','#51e5ff',20,36);line('h','#b18cff',30,90);ctx.fillStyle='#51e5ff';ctx.fillText('TEMP °C',pad.l,10);ctx.fillStyle='#b18cff';ctx.fillText('HUMIDITY %',pad.l+72,10)}
+$('pauseBtn').addEventListener('click',()=>{state.paused=!state.paused;$('pauseBtn').textContent=state.paused?'▶ Resume stream':'Ⅱ Pause stream';$('chartState').textContent=state.paused?'Ⅱ PAUSED / LAST 30 SAMPLES':'● STREAMING / LAST 30 SAMPLES';addLog(state.paused?'Stream paused by user':'Stream resumed')});
+$('refreshBtn').addEventListener('click',()=>{if(state.paused){state.paused=false;$('pauseBtn').textContent='Ⅱ Pause stream';$('chartState').textContent='● STREAMING / LAST 30 SAMPLES'}tick();addLog('Manual sample generated')});
+window.addEventListener('resize',draw);render();setInterval(tick,2000);
+</script>
 </body>
 </html>
